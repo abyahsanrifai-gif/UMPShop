@@ -1,0 +1,878 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>UMP Shop • Grosir</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="realtime.js"></script>
+
+  <style>
+    /* =====================================
+       GENERAL
+    ===================================== */
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      background: #06111f;
+      color: #edf5ff;
+    }
+
+    .gw {
+      max-width: 1200px;
+      margin: auto;
+      padding: 28px 18px;
+    }
+
+    /* =====================================
+       HEADER
+    ===================================== */
+
+    .gh {
+      background: linear-gradient(135deg, #071b35, #0e3d68);
+      color: #fff;
+      border-radius: 22px;
+      padding: 25px 30px 30px;
+      margin-bottom: 20px;
+    }
+
+    .gh-top {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .back-shop {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 17px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .back-shop:hover {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    .gh h1 {
+      font-size: 34px;
+      margin: 0 0 7px;
+    }
+
+    .gh p {
+      margin: 0;
+      color: #d4e5f7;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    /* =====================================
+       SEARCH
+    ===================================== */
+
+    .toolbar {
+      display: flex;
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .toolbar input {
+      flex: 1;
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #dbe3ec;
+      border-radius: 12px;
+      outline: none;
+      font-size: 14px;
+    }
+
+    .toolbar input:focus {
+      border-color: #2474c5;
+      box-shadow: 0 0 0 3px rgba(36, 116, 197, .12);
+    }
+
+    /* =====================================
+       PRODUCT GRID
+    ===================================== */
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 16px;
+    }
+
+    .wc {
+      background: #fff;
+      color: #172033;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px #13233a12;
+      transition: .2s ease;
+    }
+
+    .wc:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 9px 24px #0002;
+    }
+
+    .wc img {
+      display: block;
+      width: 100%;
+      height: 180px;
+      object-fit: contain;
+      background: #fff;
+    }
+
+    .wb {
+      padding: 16px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #eaf3ff;
+      color: #0d5cab;
+      padding: 5px 9px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .wb h3 {
+      margin: 10px 0 5px;
+      font-size: 16px;
+      color: #172033;
+    }
+
+    .normal {
+      text-decoration: line-through;
+      color: #8994a3;
+      font-size: 12px;
+    }
+
+    .price {
+      font-size: 21px;
+      font-weight: 900;
+      color: #d71920;
+      margin: 4px 0;
+    }
+
+    .meta {
+      font-size: 12px;
+      color: #657487;
+      margin-bottom: 12px;
+    }
+
+    /* =====================================
+       QUANTITY & BUTTON
+    ===================================== */
+
+    .qty {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .qty input {
+      width: 68px;
+      padding: 9px;
+      border: 1px solid #d8e0e8;
+      border-radius: 9px;
+      outline: none;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #d71920;
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .btn:hover {
+      background: #b9141a;
+    }
+
+    .qty .btn {
+      flex: 1;
+    }
+
+    /* =====================================
+       CART PANEL
+    ===================================== */
+
+    .panel {
+      background: #fff;
+      color: #172033;
+      border-radius: 18px;
+      padding: 20px;
+      margin-top: 22px;
+      box-shadow: 0 5px 20px #00000012;
+    }
+
+    .panel h2 {
+      margin: 0 0 15px;
+      font-size: 21px;
+      color: #172033;
+    }
+
+    .ci {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #edf0f4;
+      color: #172033;
+    }
+
+    .ci small {
+      color: #718096;
+    }
+
+    .ci button {
+      border: 0;
+      background: #ffe8e8;
+      color: #d71920;
+      border-radius: 7px;
+      padding: 4px 9px;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .ci button:hover {
+      background: #ffd1d1;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 35px;
+      color: #718096;
+      font-size: 14px;
+    }
+
+    /* =====================================
+       CHECKOUT
+    ===================================== */
+
+    .note {
+      background: #fff5e8;
+      border-radius: 12px;
+      padding: 12px;
+      color: #8a5700;
+      margin: 12px 0;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .checkout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    .checkout input,
+    .checkout select,
+    .checkout textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #dbe2ea;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .checkout input:focus,
+    .checkout select:focus,
+    .checkout textarea:focus {
+      border-color: #2474c5;
+      box-shadow: 0 0 0 3px rgba(36, 116, 197, .12);
+    }
+
+    .checkout textarea {
+      resize: vertical;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    .checkout .btn {
+      padding: 13px;
+      font-size: 14px;
+    }
+
+    /* =====================================
+       FLOATING CART BUTTON
+    ===================================== */
+
+    .cart {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      background: #071b35;
+      color: #fff;
+      border: 0;
+      border-radius: 15px;
+      padding: 14px 18px;
+      box-shadow: 0 8px 30px #0003;
+      cursor: pointer;
+      z-index: 4;
+      font-weight: 700;
+    }
+
+    .cart:hover {
+      background: #0e3d68;
+    }
+
+    /* =====================================
+       RESPONSIVE
+    ===================================== */
+
+    @media (max-width: 650px) {
+      .gw {
+        padding: 18px 13px;
+      }
+
+      .gh {
+        padding: 22px 20px;
+      }
+
+      .gh h1 {
+        font-size: 27px;
+      }
+
+      .checkout {
+        grid-template-columns: 1fr;
+      }
+
+      .full {
+        grid-column: auto;
+      }
+
+      .panel {
+        padding: 16px;
+      }
+
+      .ci {
+        align-items: flex-start;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="customer-ui.css">
+</head>
+
+<body>
+
+  <main class="gw">
+
+    <!-- HEADER -->
+    <section class="gh">
+
+      <div class="gh-top">
+        <a href="customer.html" class="back-shop">
+          ← Kembali Belanja
+        </a>
+      </div>
+
+      <h1>📦 Toko Grosir UMP</h1>
+
+      <p>
+        Harga khusus pembelian banyak. Produk, harga grosir,
+        minimal pembelian, dan stok dikelola Admin.
+      </p>
+
+    </section>
+
+    <!-- SEARCH -->
+    <div class="toolbar">
+      <input
+        id="q"
+        type="text"
+        placeholder="Cari barang grosir..."
+        oninput="draw()"
+      >
+    </div>
+
+    <!-- PRODUCT LIST -->
+    <div id="items" class="grid"></div>
+
+    <!-- CART & CHECKOUT -->
+    <section class="panel" id="cartPanel">
+
+      <h2>Keranjang Grosir</h2>
+
+      <div id="cartItems"></div>
+
+      <div style="display:flex;justify-content:space-between;font-size:20px;margin-top:15px">
+        <b>Total</b>
+        <b id="total">Rp 0</b>
+      </div>
+
+      <div class="note">
+        Pengiriman grosir tersedia: Lalamove, J&amp;T Cargo,
+        dan Ambil di Toko.
+      </div>
+
+      <div class="checkout">
+
+        <input id="name" placeholder="Nama penerima">
+
+        <input id="phone" placeholder="No. HP">
+
+        <textarea
+          class="full"
+          id="address"
+          rows="3"
+          placeholder="Alamat lengkap"
+        ></textarea>
+
+        <select id="shipping">
+          <option>Lalamove</option>
+          <option>J&amp;T Cargo</option>
+          <option>Ambil di Toko</option>
+        </select>
+
+        <select id="payment">
+          <option>Transfer Bank</option>
+          <option>QRIS</option>
+          <option>DANA</option>
+          <option>Bayar di Toko / Tunai</option>
+        </select>
+
+        <button class="btn full" onclick="checkout()">
+          Buat Pesanan Grosir
+        </button>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FLOATING CART -->
+  <button
+    class="cart"
+    onclick="document.getElementById('cartPanel').scrollIntoView({behavior:'smooth'})"
+  >
+    🛒 Grosir <b id="count">0</b>
+  </button>
+
+
+  <script>
+    /* =====================================
+       DATA & INITIALIZATION
+    ===================================== */
+
+    const rp = n =>
+      'Rp ' + Number(n || 0).toLocaleString('id-ID');
+
+    const customerSession = JSON.parse(
+      localStorage.getItem('ump_customer_session') || 'null'
+    );
+
+    if (!customerSession) {
+      location.href = 'index.html';
+    }
+
+    const products = () =>
+      JSON.parse(localStorage.getItem('ump_products') || '[]');
+
+    const cfg = () =>
+      JSON.parse(localStorage.getItem('ump_wholesale_catalog') || '{}');
+
+    let cart = JSON.parse(
+      localStorage.getItem('ump_wholesale_cart') || '[]'
+    );
+
+
+    /* =====================================
+       GET WHOLESALE PRODUCTS
+    ===================================== */
+
+    function enabled() {
+      const catalog = cfg();
+
+      return products()
+        .filter(p => catalog[p.id]?.enabled)
+        .map(p => ({
+          ...p,
+          wholesalePrice: Number(
+            catalog[p.id].price || p.price
+          ),
+          minQty: Number(
+            catalog[p.id].minQty || 1
+          ),
+          unit: catalog[p.id].unit || 'pcs'
+        }));
+    }
+
+
+    /* =====================================
+       DISPLAY PRODUCTS
+    ===================================== */
+
+    function draw() {
+      const q = document
+        .getElementById('q')
+        .value
+        .toLowerCase();
+
+      const ps = enabled().filter(p =>
+        (p.name + ' ' + p.category)
+          .toLowerCase()
+          .includes(q)
+      );
+
+      document.getElementById('items').innerHTML =
+        ps.map(p => `
+          <article class="wc">
+
+            <img
+              src="${p.image || 'assets/logo-ump.jpg'}"
+              alt="${p.name}"
+              onerror="this.src='assets/logo-ump.jpg'"
+            >
+
+            <div class="wb">
+
+              <span class="tag">
+                GROSIR • ${p.unit}
+              </span>
+
+              <h3>${p.name}</h3>
+
+              <div class="normal">
+                Eceran ${rp(p.price)}
+              </div>
+
+              <div class="price">
+                ${rp(p.wholesalePrice)}
+              </div>
+
+              <div class="meta">
+                Min. ${p.minQty} ${p.unit}
+                • Stok ${p.stock}
+              </div>
+
+              <div class="qty">
+
+                <input
+                  id="qty-${p.id}"
+                  type="number"
+                  min="${p.minQty}"
+                  value="${p.minQty}"
+                >
+
+                <button
+                  class="btn"
+                  onclick="add(${p.id})"
+                >
+                  + Keranjang
+                </button>
+
+              </div>
+
+            </div>
+          </article>
+        `).join('') ||
+        '<div class="empty">Belum ada produk grosir aktif. Admin dapat mengaktifkannya dari menu Barang Grosir.</div>';
+
+      renderCart();
+    }
+
+
+    /* =====================================
+       ADD TO CART
+    ===================================== */
+
+    function add(id) {
+      const p = enabled().find(x => x.id == id);
+
+      const q = Number(
+        document.getElementById('qty-' + id).value
+      );
+
+      if (!p || q < p.minQty) {
+        return alert(
+          'Minimal pembelian ' + p.minQty + ' ' + p.unit
+        );
+      }
+
+      if (q > p.stock) {
+        return alert('Stok tidak cukup');
+      }
+
+      const x = cart.find(x => x.id == id);
+
+      if (x) {
+        x.qty = q;
+      } else {
+        cart.push({
+          id: p.id,
+          name: p.name,
+          price: p.wholesalePrice,
+          qty: q,
+          image: p.image,
+          category: 'Grosir',
+          unit: p.unit,
+          minQty: p.minQty
+        });
+      }
+
+      localStorage.setItem(
+        'ump_wholesale_cart',
+        JSON.stringify(cart)
+      );
+
+      renderCart();
+    }
+
+
+    /* =====================================
+       REMOVE CART ITEM
+    ===================================== */
+
+    function removeItem(id) {
+      cart = cart.filter(x => x.id != id);
+
+      localStorage.setItem(
+        'ump_wholesale_cart',
+        JSON.stringify(cart)
+      );
+
+      renderCart();
+    }
+
+
+    /* =====================================
+       DISPLAY CART
+    ===================================== */
+
+    function renderCart() {
+      document.getElementById('count').textContent =
+        cart.reduce((s, x) => s + x.qty, 0);
+
+      document.getElementById('cartItems').innerHTML =
+        cart.map(x => `
+          <div class="ci">
+
+            <span>
+              <b>${x.name}</b>
+              <br>
+              <small>
+                ${x.qty} ${x.unit} × ${rp(x.price)}
+              </small>
+            </span>
+
+            <span>
+              <b>${rp(x.qty * x.price)}</b>
+
+              <button onclick="removeItem(${x.id})">
+                ×
+              </button>
+            </span>
+
+          </div>
+        `).join('') ||
+        '<div class="empty">Keranjang grosir masih kosong.</div>';
+
+      document.getElementById('total').textContent =
+        rp(
+          cart.reduce(
+            (s, x) => s + x.qty * x.price,
+            0
+          )
+        );
+    }
+
+
+    /* =====================================
+       CHECKOUT
+    ===================================== */
+
+    function checkout() {
+
+      if (!cart.length) {
+        return alert('Keranjang grosir kosong');
+      }
+
+      const name = document
+        .getElementById('name')
+        .value.trim();
+
+      const phone = document
+        .getElementById('phone')
+        .value.trim();
+
+      const address = document
+        .getElementById('address')
+        .value.trim();
+
+      if (!name || !phone || !address) {
+        return alert('Lengkapi data penerima');
+      }
+
+      const ps = products();
+
+      for (const x of cart) {
+        const p = ps.find(y => y.id == x.id);
+
+        if (!p || p.stock < x.qty) {
+          return alert('Stok ' + x.name + ' tidak cukup');
+        }
+      }
+
+      const now = new Date().toISOString();
+
+      const id = 'GRS-' + Date.now().toString().slice(-8);
+
+      const total = cart.reduce(
+        (s, x) => s + x.qty * x.price,
+        0
+      );
+
+      const pay = document.getElementById('payment').value;
+      const ship = document.getElementById('shipping').value;
+
+
+      /* UPDATE STOCK */
+
+      for (const x of cart) {
+        const p = ps.find(y => y.id == x.id);
+        p.stock -= x.qty;
+      }
+
+      localStorage.setItem(
+        'ump_products',
+        JSON.stringify(ps)
+      );
+
+
+      /* SAVE ORDER */
+
+      const orders = JSON.parse(
+        localStorage.getItem('ump_customer_orders') || '[]'
+      );
+
+      orders.unshift({
+        orderId: id,
+        orderType: 'Grosir',
+        customerId: customerSession?.id,
+        username: customerSession?.username || '',
+        name,
+        phone,
+        address,
+        payment: pay,
+        shipping: ship,
+        courier: ship,
+        shippingCost: 0,
+        subtotal: total,
+        total,
+        items: cart.map(x => ({ ...x })),
+        date: now,
+        status: 'Pesanan Dibuat',
+        paymentStatus:
+          pay === 'Bayar di Toko / Tunai'
+            ? 'Bayar di Toko'
+            : 'Menunggu Verifikasi'
+      });
+
+      localStorage.setItem(
+        'ump_customer_orders',
+        JSON.stringify(orders)
+      );
+
+
+      /* SAVE TRANSACTIONS */
+
+      const tx = JSON.parse(
+        localStorage.getItem('ump_transactions') || '[]'
+      );
+
+      cart.forEach((x, i) => {
+        tx.unshift({
+          id: Date.now() + i,
+          type: 'Penjualan Grosir',
+          product: x.name,
+          qty: x.qty,
+          total: x.qty * x.price,
+          date: now,
+          customer: name,
+          phone,
+          payment: pay,
+          orderId: id,
+          orderType: 'Grosir'
+        });
+      });
+
+      localStorage.setItem(
+        'ump_transactions',
+        JSON.stringify(tx)
+      );
+
+
+      /* CLEAR CART */
+
+      cart = [];
+
+      localStorage.setItem(
+        'ump_wholesale_cart',
+        '[]'
+      );
+
+      renderCart();
+
+      alert('Pesanan grosir berhasil dibuat. Nomor: ' + id);
+
+      location.href = 'customer.html?view=orders';
+    }
+
+
+    /* =====================================
+       CUSTOMER DATA
+    ===================================== */
+
+    if (customerSession) {
+      document.getElementById('name').value =
+        customerSession.name || '';
+
+      document.getElementById('phone').value =
+        customerSession.phone || '';
+
+      document.getElementById('address').value =
+        customerSession.address || '';
+    }
+
+
+    /* =====================================
+       INITIAL DISPLAY
+    ===================================== */
+
+    draw();
+
+  </script>
+
+</body>
+</html>

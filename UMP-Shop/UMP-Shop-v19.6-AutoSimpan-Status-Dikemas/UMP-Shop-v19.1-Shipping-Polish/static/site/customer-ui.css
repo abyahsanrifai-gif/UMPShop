@@ -1,0 +1,419 @@
+/* =========================================================
+   UMP Shop — Customer UI refinement
+   Dimuat setelah style.css pada customer.html, checkout.html
+   dan wholesale.html.
+   ========================================================= */
+:root {
+  --c-bg: #06111f;
+  --c-red: #e71936;
+  --c-ink: #111827;
+  --c-muted: #64748b;
+  --c-line: #e3e8ef;
+  --c-radius: 14px;
+}
+
+/* ---------- Header & navigasi ---------- */
+.market-top { box-shadow: 0 6px 24px #0005; }
+.market-nav { align-items: center; }
+.market-logo img { border-radius: 12px; }
+.market-search input { min-height: 44px; font-size: 14px; }
+.v11-nav-btn { transition: background .15s, transform .15s; }
+.v11-nav-btn:hover { transform: translateY(-1px); }
+.market-menu-inner { align-items: center; }
+.market-menu-inner .menu-link, .market-menu-inner .all-cat-btn { font-size: 14px; white-space: nowrap; }
+.market-tagline { font-size: 12px; opacity: .8; }
+
+/* ---------- Judul bagian di atas latar gelap ---------- */
+.category-title-v9 { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+.category-title-v9 h2 {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  font-size: 22px;
+  margin: 0;
+  letter-spacing: -.01em;
+}
+.category-title-v9 span {
+  color: #9fb4ca !important;
+  -webkit-text-fill-color: #9fb4ca !important;
+  font-size: 13.5px;
+}
+.market-section-head h2 { font-size: 22px; letter-spacing: -.01em; }
+.market-section-head small { font-size: 13px; }
+
+/* ---------- Kategori ---------- */
+.category-grid-v9 { gap: 12px; }
+.category-grid-v9 .cat-chip { border-radius: 14px; transition: transform .15s, box-shadow .15s; }
+.category-grid-v9 .cat-chip:hover { transform: translateY(-2px); box-shadow: 0 10px 24px #0005; }
+
+/* ---------- Kartu produk ---------- */
+.market-products { gap: 16px; }
+.product-market-card { border-radius: var(--c-radius); overflow: hidden; transition: transform .18s, box-shadow .18s; }
+.product-market-card:hover { transform: translateY(-3px); box-shadow: 0 16px 34px #0006; }
+.product-market-card .pm-name { font-size: 14px; line-height: 1.35; min-height: 2.7em; }
+.product-market-card .pm-price { font-size: 19px; }
+.product-market-card button { white-space: nowrap; }
+
+/* ---------- Halaman akun (keranjang, pesanan, favorit, profil) ---------- */
+.account-page { border-radius: 18px; padding: 24px; min-height: 0 !important; }
+.account-head { align-items: flex-start; gap: 16px; margin-bottom: 20px; }
+.account-head h2 { font-size: 22px; margin: 0 0 6px; letter-spacing: -.01em; }
+.account-head p { margin: 0; font-size: 14px; color: var(--c-muted) !important; }
+.back-shop {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 40px; padding: 0 16px; border-radius: 10px;
+  font-weight: 600; white-space: nowrap; cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.back-shop:hover { background: #f1f5f9; }
+
+/* Keranjang */
+.v18-cart-page { align-items: start; gap: 20px; }
+.v18-cart-items, .v18-cart-summary { border-radius: var(--c-radius); box-shadow: 0 4px 16px #0f172a0d; }
+.v18-cart-row { padding: 18px; gap: 18px; }
+.v18-cart-row img { border: 1px solid var(--c-line); border-radius: 10px; padding: 4px; }
+.v18-cart-info b { font-size: 15px; }
+.v18-cart-summary { padding: 20px; position: sticky; top: 90px; }
+.v18-cart-summary h3 { margin: 0 0 14px; font-size: 18px; }
+.qty-row { display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; border: 1px solid #d5dde6; border-radius: 10px; padding: 3px; background: #fff; }
+.qty-btn {
+  width: 30px; height: 30px; border-radius: 8px; border: 0 !important;
+  background: #eef2f7 !important; color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+  font-size: 17px; font-weight: 700; line-height: 1; cursor: pointer;
+  display: inline-grid; place-items: center; padding: 0;
+  transition: background .15s;
+}
+.qty-btn:hover { background: #dbe4ee !important; }
+.qty-row b, .qty-row span { min-width: 30px; text-align: center; color: #111 !important; font-weight: 700; }
+
+/* Tombol penuh (profil, drawer) */
+.full-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 46px; border-radius: 12px; font-weight: 700; cursor: pointer;
+  color: #fff !important; -webkit-text-fill-color: #fff !important;
+  transition: filter .15s, transform .15s;
+}
+.full-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+/* Pesanan */
+.order-history-tabs { gap: 8px; margin-bottom: 16px; overflow-x: auto; scrollbar-width: none; flex-wrap: nowrap; }
+.order-history-tabs::-webkit-scrollbar { display: none; }
+.order-history-tabs button { flex: 0 0 auto; border-radius: 999px; white-space: nowrap; transition: background .15s; }
+.order-history-summary { gap: 12px; margin-bottom: 18px; }
+.order-history-summary > div { border-radius: 12px; padding: 14px 16px; }
+.order-card, .order-history-card { border-radius: var(--c-radius); }
+
+/* Profil */
+.account-page.narrow { max-width: 720px; margin-inline: auto; }
+.checkout-field input, .checkout-field textarea, .checkout-field select { font-family: inherit; }
+.checkout-field textarea { resize: vertical; min-height: 90px; line-height: 1.5; }
+.checkout-field input:disabled { background: #f1f5f9; color: #64748b !important; -webkit-text-fill-color: #64748b !important; }
+
+/* ---------- Checkout ---------- */
+.checkout-page .market-top .market-nav, .market-top .market-nav[style] {
+  display: flex !important; align-items: center; justify-content: space-between;
+  max-width: 1120px; margin-inline: auto;
+}
+.checkout-page { padding-inline: 16px; }
+.checkout-grid { align-items: start; gap: 20px; }
+.checkout-card { border-radius: 16px; }
+.checkout-grid > .checkout-card:last-child { position: sticky; top: 20px; }
+
+/* ---------- Chat customer ---------- */
+.chat-panel { border-radius: 18px; box-shadow: 0 24px 60px #0007; overflow: hidden; }
+.chat-panel > header { padding: 14px 16px; }
+.chat-quick { display: flex; gap: 8px; padding: 10px 12px; overflow-x: auto; scrollbar-width: none; }
+.chat-quick button { flex: 0 0 auto; white-space: nowrap; }
+.chat-fab { transition: transform .15s; }
+.chat-fab:hover { transform: scale(1.06); }
+
+/* ---------- Toko grosir ---------- */
+.gw { max-width: 1180px; margin-inline: auto; padding: 24px 16px 60px; }
+.gw .gh { border-radius: 20px; padding: 26px 28px 28px; }
+.gw .gh h1 { font-size: 28px; margin: 18px 0 8px; letter-spacing: -.01em; }
+.gw .gh p { font-size: 14.5px; line-height: 1.6; max-width: 640px; }
+.gw .gh-top { display: flex; justify-content: flex-start; }
+.gw .toolbar input {
+  width: 100%; min-height: 48px; padding: 0 16px; border-radius: 12px;
+  border: 1px solid #2a4968; font-size: 14.5px;
+}
+.gw .grid { gap: 16px; }
+.gw .grid > :only-child:not(.card):not([class*="item"]) {
+  grid-column: 1 / -1;
+}
+.gw .grid:empty { display: none; }
+.gw .panel { border-radius: 16px; padding: 22px; }
+.gw .panel h2 { margin: 0 0 12px; font-size: 20px; }
+.gw .checkout { gap: 12px; }
+.gw .checkout input, .gw .checkout select, .gw .checkout textarea {
+  min-height: 44px; padding: 0 14px; border-radius: 10px; font-family: inherit; font-size: 14px;
+}
+.gw .checkout textarea { padding: 12px 14px; }
+.gw .btn { min-height: 48px; border-radius: 12px; font-weight: 700; }
+.gw .note { border-radius: 10px; font-size: 13px; line-height: 1.5; }
+
+/* ================= Responsif ================= */
+@media (max-width: 1100px) {
+  .market-products { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 850px) {
+  .market-nav, .market-top-v9 .market-nav {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-areas: "logo actions" "search search";
+    gap: 10px 12px; align-items: center;
+  }
+  .market-logo { grid-area: logo; min-width: 0; }
+  .customer-nav-actions { grid-area: actions; grid-column: auto !important; margin-left: 0 !important; justify-content: flex-end; flex-wrap: nowrap !important; }
+  .market-search-v9 { grid-area: search; order: 0 !important; flex-basis: auto !important; width: auto !important; max-width: 100%; min-width: 0 !important; margin: 0 !important; box-sizing: border-box; }
+  .market-top-v9 .market-nav { box-sizing: border-box; width: 100%; max-width: 100%; padding: 10px 14px; }
+  .market-logo-v9 { width: auto !important; min-width: 0; }
+  .market-menu-inner { overflow-x: auto; scrollbar-width: none; }
+  .market-menu-inner::-webkit-scrollbar { display: none; }
+  .market-tagline { display: none; }
+  .market-products { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .v18-cart-page { grid-template-columns: minmax(0, 1fr); }
+  .v18-cart-summary { position: static; }
+  .checkout-grid { grid-template-columns: minmax(0, 1fr); }
+  .checkout-grid > .checkout-card:last-child { position: static; }
+}
+@media (max-width: 650px) {
+  .market-logo strong { font-size: 16px; }
+  .market-logo small { font-size: 11px; }
+  .market-logo img { width: 44px; height: 44px; }
+  .market-products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .product-market-card .pm-name { font-size: 13px; }
+  .product-market-card .pm-price { font-size: 16px; }
+  .product-market-card button { font-size: 12px; padding-inline: 8px; }
+  .category-grid-v9 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 8px; }
+  .category-grid-v9 .cat-chip { min-height: 74px; padding: 8px 4px; font-size: 11.5px; }
+  .category-title-v9 h2, .market-section-head h2 { font-size: 19px; }
+  .account-page { padding: 16px; border-radius: 16px; }
+  .account-head { flex-direction: column; align-items: stretch; }
+  .account-head h2 { font-size: 19px; }
+  .back-shop { width: 100%; justify-content: center; }
+  .v18-cart-row { grid-template-columns: 70px minmax(0, 1fr); padding: 14px; }
+  .v18-cart-row img { width: 70px; height: 70px; }
+  .v18-cart-price { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; text-align: left; }
+  .v18-cart-price button { margin: 0; }
+  .order-history-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .order-history-summary > div { padding: 10px; }
+  .chat-fab-wrap > span { display: none; }
+  body:has(.chat-panel.open) .chat-fab-wrap { display: none; }
+  .gw { padding: 14px 12px 50px; }
+  .gw .gh { padding: 20px; }
+  .gw .gh h1 { font-size: 23px; }
+  .gw .checkout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-market-card, .v11-nav-btn, .chat-fab, .full-btn, .category-grid-v9 .cat-chip { transition: none; }
+}
+
+@media (max-width: 650px) {
+  .market-logo-v9 strong { white-space: nowrap; font-size: 17px; }
+  .market-logo-v9 small { display: none; }
+  .market-logo-v9 { gap: 10px; }
+}
+
+/* =========================================================
+   Putaran 2 — kestabilan layout, menu, scroll, ikon cari,
+   header grosir & checkout
+   ========================================================= */
+
+/* Layout tidak bergeser saat scrollbar muncul/hilang (pindah halaman, buka keranjang) */
+html { overflow-y: scroll; scrollbar-gutter: stable; }
+body.market-body { overflow-x: hidden; }
+
+/* Tidak ada gerakan naik-turun saat hover/klik: ganti dengan bayangan */
+.product-market-card:hover,
+.category-grid-v9 .cat-chip:hover,
+.v11-nav-btn:hover,
+.market-search-v9 button:hover,
+.full-btn:hover,
+.chat-fab:hover { transform: none !important; }
+.product-market-card:hover { box-shadow: 0 14px 30px #0006; }
+.category-grid-v9 .cat-chip:hover { box-shadow: 0 8px 22px #0006; }
+
+/* ---------- Menu utama: garis merah seragam, tidak lengket ---------- */
+.market-menu-v9 .menu-link,
+.market-menu-v9 a.menu-link {
+  position: relative;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 0 20px;
+  border: 0 !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+  background: transparent;
+  color: #e9f3ff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none !important;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.market-menu-v9 .menu-link:before,
+.market-menu-v9 .menu-link.active:before { display: none !important; }
+.market-menu-v9 .menu-link:after,
+.market-menu-v9 .menu-link.active:after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  left: 16px !important;
+  right: 16px !important;
+  bottom: 0 !important;
+  height: 3px !important;
+  border-radius: 3px 3px 0 0 !important;
+  background: #e71936 !important;
+  transform: scaleX(0) !important;
+  transform-origin: center;
+  transition: transform .18s ease;
+}
+.market-menu-v9 .menu-link:hover:after,
+.market-menu-v9 .menu-link:focus-visible:after { transform: scaleX(1) !important; }
+.market-menu-v9 .menu-link:hover,
+.market-menu-v9 .menu-link:focus-visible,
+.market-menu-v9 .menu-link.active { color: #fff; outline: none; }
+.market-menu-v9 .menu-link:active { transform: none; }
+.market-menu-inner { gap: 4px; }
+.all-cat-btn { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+/* ---------- Tombol cari: ikon kaca pembesar tepat di tengah ---------- */
+.market-search-v9 button {
+  flex: 0 0 auto;
+  display: grid !important;
+  place-items: center;
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: #e71936 !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  font-size: 0 !important;
+  line-height: 0;
+  cursor: pointer;
+  transition: background .15s !important;
+}
+.market-search-v9 button:hover { background: #c91430 !important; }
+.market-search-v9 button svg { display: block; width: 20px; height: 20px; }
+.market-search-v9 { align-items: center !important; }
+
+/* ---------- Kartu produk: tidak ada kotak gelap di sekitar foto ---------- */
+.product-market-card { background: #fff; }
+.product-market-card > img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  padding: 14px;
+  object-fit: contain;
+  background: #fff;
+  border-bottom: 1px solid #eef1f5;
+}
+.product-market-card .pm-body { background: #fff; }
+
+/* ---------- Tombol kembali: kotak seragam ---------- */
+.back-shop {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 40px; padding: 0 16px;
+  border: 1px solid #d5dde6; border-radius: 10px;
+  background: #fff; color: #111827;
+  font-size: 14px; font-weight: 600; line-height: 1; text-decoration: none;
+  cursor: pointer; white-space: nowrap;
+  transition: background .15s, border-color .15s;
+}
+.back-shop:hover { background: #f1f5f9; border-color: #b9c6d4; }
+.back-shop-dark, .gh .back-shop {
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.28);
+  color: #fff;
+  font-size: 13.5px; font-weight: 700;
+}
+.back-shop-dark:hover, .gh .back-shop:hover { background: rgba(255,255,255,.2); border-color: rgba(255,255,255,.4); color: #fff; }
+
+/* ---------- Header checkout ---------- */
+.market-top .market-nav.page-bar {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: 12px 28px;
+  min-height: 82px;
+  grid-template-columns: none !important;
+}
+.market-top .market-nav.page-bar .market-logo small { opacity: .8; }
+
+/* ---------- Halaman checkout: lebar & ringkasan rapi ---------- */
+.checkout-page { max-width: 1450px; padding: 0 28px 48px; margin: 28px auto 0; }
+.checkout-grid { grid-template-columns: minmax(0, 1.5fr) minmax(320px, .8fr); max-width: 1180px; margin-inline: auto; }
+.checkout-card { padding: 24px; }
+.checkout-card h3 { font-size: 18px; margin: 0 0 16px; letter-spacing: -.01em; }
+.checkout-card h3:not(:first-child) { margin-top: 26px; padding-top: 22px; border-top: 1px solid #eef1f5; }
+.checkout-field input, .checkout-field textarea, .checkout-field select { width: 100%; box-sizing: border-box; }
+.checkout-grid > aside.checkout-card { align-self: start; position: sticky; top: 20px; }
+aside.checkout-card #orderItems { margin-bottom: 6px; }
+aside.checkout-card .order-row {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  padding: 11px 0; border-bottom: 1px dashed #e1e7ee; font-size: 14px;
+}
+aside.checkout-card .order-row span { min-width: 0; overflow-wrap: anywhere; }
+aside.checkout-card .order-row b { white-space: nowrap; font-variant-numeric: tabular-nums; }
+aside.checkout-card .drawer-total {
+  display: flex; justify-content: space-between; align-items: center;
+  margin: 18px 0 16px !important; padding: 16px 0 0; border-top: 2px solid #e1e7ee;
+  font-size: 18px; font-weight: 800;
+}
+aside.checkout-card .full-btn { width: 100%; min-height: 50px; font-size: 15px; }
+aside.checkout-card > small { line-height: 1.5; }
+
+/* ---------- Toko grosir: header & lebar seragam ---------- */
+.gw { max-width: 1450px; padding: 28px 28px 60px; }
+.gw .gh {
+  position: relative;
+  display: flex; flex-direction: column; justify-content: center;
+  min-height: 170px;
+  padding: 28px 190px 28px 32px;
+}
+.gw .gh-top { position: absolute; top: 24px; right: 28px; margin: 0; display: block; }
+.gw .gh h1 { margin: 0 0 8px; font-size: 30px; line-height: 1.2; }
+.gw .gh p { margin: 0; max-width: 640px; }
+.gw .grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+
+@media (max-width: 850px) {
+  .market-top .market-nav.page-bar { padding: 10px 14px; min-height: 68px; }
+  .checkout-page { padding: 0 14px 40px; }
+  .checkout-grid { grid-template-columns: minmax(0, 1fr); }
+  .checkout-grid > aside.checkout-card { position: static; }
+  .gw { padding: 16px 14px 50px; }
+}
+@media (max-width: 650px) {
+  .market-menu-v9 .menu-link { padding: 0 14px; font-size: 13.5px; }
+  .back-shop-dark { min-height: 38px; padding: 0 12px; font-size: 12.5px; }
+  .checkout-card { padding: 18px; }
+  .product-market-card > img { height: 150px; padding: 10px; }
+  .gw .gh { min-height: 0; padding: 20px; padding-top: 70px; }
+  .gw .gh-top { top: 16px; right: 16px; }
+  .gw .gh h1 { font-size: 23px; }
+}
+
+/* Bagian produk cukup tinggi agar bisa digulir tepat di bawah menu, walau hasil filter sedikit */
+#productsSection { min-height: calc(100vh - 150px); scroll-margin-top: 170px; }
+#promoSection, #categorySection { scroll-margin-top: 170px; }
+
+/* Foto produk grosir seragam, tidak terpotong */
+.gw .grid img { display: block; width: 100%; height: 180px; padding: 10px; object-fit: contain; background: #fff; }
+
+@media (max-width: 650px) {
+  .market-top .market-nav.page-bar { flex-wrap: nowrap !important; }
+  .market-top .market-nav.page-bar .market-logo small { display: none; }
+  .market-top .market-nav.page-bar .market-logo { min-width: 0; }
+}
