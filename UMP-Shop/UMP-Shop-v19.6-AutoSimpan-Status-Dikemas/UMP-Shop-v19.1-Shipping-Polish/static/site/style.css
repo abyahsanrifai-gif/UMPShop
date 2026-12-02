@@ -4838,3 +4838,54 @@ th {
   color: #b8cada !important;
   -webkit-text-fill-color: #b8cada !important;
 }
+
+/* =========================================================
+   PERBAIKAN HALAMAN DAFTAR CUSTOMER (register.html)
+   Penyebab melebar: kolom grid memakai "1fr" / minmax(520px, ...)
+   sehingga isi (input, judul) memaksa kolom lebih lebar dari layar.
+   Solusi: minmax(0, ...) + min-width: 0 pada semua anak grid.
+   ========================================================= */
+.register-pro-body { overflow-x: hidden; }
+
+/* 2 kolom utama: kiri (banner) dan kanan (form) tidak boleh melebihi layar */
+.register-pro { grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); }
+.register-showcase,
+.register-panel { min-width: 0; }
+.register-panel { padding: clamp(18px, 3vw, 38px); }
+
+/* Kartu form menyesuaikan lebar kolom */
+.register-card-pro { width: 100%; max-width: 680px; box-sizing: border-box; }
+
+/* Grid isian: 2 kolom sama lebar, boleh menyusut */
+.register-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.reg-field { display: block; min-width: 0; }
+.reg-input { width: 100%; min-width: 0; box-sizing: border-box; }
+.reg-input input,
+.reg-input textarea { width: 100%; min-width: 0; box-sizing: border-box; }
+.reg-input i, .reg-eye { flex: 0 0 auto; }
+
+/* Teks banner tidak mendorong kolom */
+.register-copy { max-width: min(650px, 100%); }
+.register-copy h1 { overflow-wrap: anywhere; }
+.register-trust { flex-wrap: wrap; gap: 10px 24px; }
+
+/* Tombol daftar: tanpa gerakan naik saat hover */
+.register-submit:hover { transform: none; box-shadow: 0 14px 28px rgba(237, 23, 50, .3); }
+
+/* Laptop kecil: kartu sedikit lebih ramping */
+@media (max-width: 1250px) {
+  .register-card-pro { padding: 32px 28px; }
+  .reg-input i { width: 36px; }
+  .reg-input input, .reg-input textarea { font-size: 14px; }
+  .register-copy h1 { font-size: clamp(38px, 4.4vw, 56px); }
+}
+
+/* Tablet & ponsel: satu kolom */
+@media (max-width: 1050px) {
+  .register-pro { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 650px) {
+  .register-grid { grid-template-columns: minmax(0, 1fr); }
+  .register-card-pro { padding: 24px 18px; }
+  .register-heading > span { display: block; margin-top: 12px; }
+}
