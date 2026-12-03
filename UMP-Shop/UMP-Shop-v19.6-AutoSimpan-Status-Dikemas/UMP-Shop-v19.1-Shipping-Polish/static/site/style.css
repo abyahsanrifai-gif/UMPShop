@@ -1911,7 +1911,7 @@ th {
   position: relative;
   overflow: hidden;
   min-height: 100vh;
-  background: url('assets/promo-sparepart.jpg') center/cover no-repeat;
+  background: url('assets/banner-vario-1920x600.png') center/cover no-repeat;
   color: #fff;
   padding: 48px 58px;
   display: flex;
@@ -4838,13 +4838,6 @@ th {
   color: #b8cada !important;
   -webkit-text-fill-color: #b8cada !important;
 }
-
-/* =========================================================
-   PERBAIKAN HALAMAN DAFTAR CUSTOMER (register.html)
-   Penyebab melebar: kolom grid memakai "1fr" / minmax(520px, ...)
-   sehingga isi (input, judul) memaksa kolom lebih lebar dari layar.
-   Solusi: minmax(0, ...) + min-width: 0 pada semua anak grid.
-   ========================================================= */
 .register-pro-body { overflow-x: hidden; }
 
 /* 2 kolom utama: kiri (banner) dan kanan (form) tidak boleh melebihi layar */
@@ -4889,3 +4882,15 @@ th {
   .register-card-pro { padding: 24px 18px; }
   .register-heading > span { display: block; margin-top: 12px; }
 }
+/* Ikon menu akun */
+.v11-account-menu > button .menu-ico {
+  flex: 0 0 auto;
+  width: 19px;
+  height: 19px;
+  color: #6f8298;
+  transition: color .15s;
+}
+.v11-account-menu > button:hover .menu-ico { color: #0878d7; }
+.v11-account-menu > .v11-logout-menu .menu-ico,
+.v11-account-menu > .v11-logout-menu:hover .menu-ico { color: #e01c36; }
+.v11-account-menu > button span { flex: 1; }

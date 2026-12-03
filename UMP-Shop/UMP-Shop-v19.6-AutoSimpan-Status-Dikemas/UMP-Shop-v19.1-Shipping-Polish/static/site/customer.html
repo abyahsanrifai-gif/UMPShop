@@ -32,11 +32,27 @@
               <div class="v11-avatar" id="customerMenuAvatar">A</div>
               <div><strong id="accountMenuName">Customer UMP</strong><small>Member UMP Shop</small></div>
             </div>
-            <button onclick="showView('profile');closeAccountMenu()">👤 <span>Profil Saya</span></button>
-            <button onclick="showView('orders');closeAccountMenu()">📦 <span>Pesanan Saya</span></button>
-            <button onclick="showView('wishlist');closeAccountMenu()">♡ <span>Favorit Saya</span></button>
-            <div class="v11-menu-line"></div>
-            <button class="v11-logout-menu" onclick="customerLogoutNow()">↪ <span>Keluar / Logout</span></button>
+            <button onclick="showView('profile');closeAccountMenu()">
+  <svg class="menu-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c.8-4 4-6 8-6s7.2 2 8 6"/></svg>
+  <span>Profil Saya</span>
+</button>
+
+<button onclick="showView('orders');closeAccountMenu()">
+  <svg class="menu-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8l9 5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>
+  <span>Pesanan Saya</span>
+</button>
+
+<button onclick="showView('wishlist');closeAccountMenu()">
+  <svg class="menu-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9-9.5C2 7 4.2 4.5 7 4.5c1.9 0 3.5 1 5 3 1.5-2 3.1-3 5-3 2.8 0 5 2.5 4 6C19.5 15.4 12 20 12 20z"/></svg>
+  <span>Favorit Saya</span>
+</button>
+
+<div class="v11-menu-line"></div>
+
+<button class="v11-logout-menu" onclick="customerLogoutNow()">
+  <svg class="menu-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+  <span>Keluar / Logout</span>
+</button>
           </div>
         </div>
         <button class="v11-nav-btn top-dest" data-dest="wishlist" type="button" onclick="showView('wishlist')"><span
