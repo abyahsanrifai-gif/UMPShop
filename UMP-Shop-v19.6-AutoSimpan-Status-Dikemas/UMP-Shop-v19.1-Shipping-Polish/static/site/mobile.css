@@ -19,15 +19,21 @@
 @media (max-width:760px){
   input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important} /* cegah zoom otomatis iPhone */
 
-  /* Login: form langsung terlihat */
-  .v17-public-nav,.v17-login-showcase{display:none!important}
-  .v17-login-shell{display:block!important;min-height:100dvh;padding:16px!important}
+  /* Login: slide tetap tampil (ringkas) di atas form */
+  .v17-login-shell{display:block!important;padding:0!important}
+  .v17-login-showcase{display:block!important;position:relative;height:250px!important;min-height:0!important;overflow:hidden;padding:0!important}
+  .v17-show-slide{position:absolute!important;inset:0;padding:20px!important;box-sizing:border-box}
+  .v17-show-slide h1,.v17-show-slide h2{font-size:25px!important;line-height:1.1!important;margin:8px 0!important}
+  .v17-show-slide p,.v17-show-cards,.v17-slide-prev,.v17-slide-next,.v17-panel-brand{display:none!important}
+  .v17-slide-dots{bottom:10px!important}
   .v17-login-panel{width:100%!important;min-height:0!important;box-sizing:border-box;margin:0 auto!important}
 
   /* Header toko */
   .market-top-v9 .market-logo-v9{min-width:0;gap:8px}
   .market-top-v9 .market-logo-v9 img{width:52px!important;height:44px!important;object-fit:contain}
-  .market-top-v9 .market-logo-v9>div{display:none!important}
+  .market-top-v9 .market-logo-v9>div{display:block!important;white-space:nowrap}
+  .market-top-v9 .market-logo-v9 strong{display:block;font-size:16px!important;color:#fff}
+  .market-top-v9 .market-logo-v9 small{display:none}
   .market-top-v9 .v11-actions{margin-left:auto}
 
   /* Produk lebih cepat terlihat */
@@ -60,4 +66,11 @@
   table.stacked td[data-label]::before{content:attr(data-label);font-weight:700;opacity:.65;text-align:left}
   table.stacked td select,table.stacked td input:not([type=checkbox]){max-width:100%}
   table.stacked .stock-actions{flex-wrap:wrap;justify-content:flex-end;width:100%}
+}
+
+/* Judul banner toko dikecilkan agar tidak terpotong di layar sempit */
+@media (max-width:760px){
+  .hero-v9 .hero-ad-content{padding-top:12px!important;padding-bottom:28px!important}
+  .hero-v9 .hero-ad-content :is(h1,h2){font-size:clamp(24px,8vw,32px)!important;line-height:1.08!important;margin:8px 0 12px!important}
+  .hero-v9 .hero-dots{bottom:8px!important}
 }
