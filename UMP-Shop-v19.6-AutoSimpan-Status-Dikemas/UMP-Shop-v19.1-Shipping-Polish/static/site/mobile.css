@@ -1,0 +1,63 @@
+/* ===== Perbaikan tampilan HP & tambahan fitur (dimuat paling akhir) ===== */
+#ump-sync-warning{position:fixed;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top,0px));z-index:100000;background:#fff3cd;color:#5c4400;border:1px solid #e8c766;border-radius:10px;padding:9px 12px;font:600 12px/1.4 system-ui,sans-serif;pointer-events:none}
+.csv-actions{display:flex;gap:8px;flex-wrap:wrap}
+.csv-actions label{cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.review-btn{background:#ffb400;color:#2b1d00;border:0;border-radius:10px;padding:11px 16px;font-weight:800;cursor:pointer}
+.review-modal{position:fixed;inset:0;z-index:5000;background:rgba(5,12,24,.65);display:flex;align-items:center;justify-content:center;padding:16px}
+.review-sheet{background:#fff;color:#10233f;width:min(460px,100%);max-height:88dvh;overflow:auto;border-radius:16px;padding:18px}
+.review-head{display:flex;justify-content:space-between;align-items:center}
+.review-head h3{margin:0}
+.review-close{border:0;background:#eef2f7;border-radius:50%;width:38px;height:38px;cursor:pointer}
+.review-sheet fieldset{border:0;border-bottom:1px solid #e6ebf2;margin:0;padding:14px 0}
+.review-product{display:flex;gap:10px;align-items:center}
+.review-product img{width:48px;height:48px;object-fit:contain}
+.review-stars button{border:0;background:none;font-size:34px;line-height:1;padding:6px 5px;color:#cfd6e0;cursor:pointer}
+.review-stars button.on{color:#ffb400}
+.review-sheet textarea{width:100%;box-sizing:border-box;margin-top:8px;border:1px solid #d5dde8;border-radius:10px;padding:10px;font:inherit;font-size:16px}
+.review-send{width:100%;margin-top:14px;border:0;border-radius:10px;background:#e51937;color:#fff;font-weight:800;padding:13px;cursor:pointer}
+
+@media (max-width:760px){
+  input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important} /* cegah zoom otomatis iPhone */
+
+  /* Login: form langsung terlihat */
+  .v17-public-nav,.v17-login-showcase{display:none!important}
+  .v17-login-shell{display:block!important;min-height:100dvh;padding:16px!important}
+  .v17-login-panel{width:100%!important;min-height:0!important;box-sizing:border-box;margin:0 auto!important}
+
+  /* Header toko */
+  .market-top-v9 .market-logo-v9{min-width:0;gap:8px}
+  .market-top-v9 .market-logo-v9 img{width:52px!important;height:44px!important;object-fit:contain}
+  .market-top-v9 .market-logo-v9>div{display:none!important}
+  .market-top-v9 .v11-actions{margin-left:auto}
+
+  /* Produk lebih cepat terlihat */
+  .hero-v9,.hero-v9 .hero-ad-track,.hero-v9 .hero-ad-slide{min-height:280px!important;height:280px!important}
+  .hero-v9 .hero-ad-content p{display:none}
+  .hero-v9 .hero-arrow{display:none}
+  .benefits-v9{display:none!important}
+  .v181-promo-grid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory}
+  .v181-promo-grid>*{flex:0 0 78%;scroll-snap-align:start}
+
+  /* Tombol chat tidak menutupi tombol lain */
+  .chat-fab-wrap{right:12px!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important}
+  .chat-fab-wrap>:not(.chat-fab){display:none!important}
+  .chat-fab{width:50px!important;height:50px!important}
+  body:has(#cartDrawer.show) .chat-fab-wrap,body:has(.review-modal) .chat-fab-wrap{display:none!important}
+  .market-body main{padding-bottom:80px}
+  .review-modal{align-items:flex-end;padding:0}
+  .review-sheet{border-radius:18px 18px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+  .order-card-bottom .review-btn,#orderDetailContent .review-btn{width:100%}
+
+  /* Admin: menu geser, ringkasan 2 kolom, tabel jadi kartu */
+  .sidebar .nav button{min-width:68px!important;flex:0 0 68px!important;white-space:normal}
+  .main .cards{grid-template-columns:1fr 1fr!important;gap:10px}
+  .main .cards .value{font-size:19px}
+  .csv-actions,.csv-actions>*{width:100%}
+  table.stacked,table.stacked tbody,table.stacked tr,table.stacked td{display:block;width:100%!important;min-width:0!important;box-sizing:border-box}
+  table.stacked thead{display:none}
+  table.stacked tr{border:1px solid rgba(130,155,190,.3);border-radius:12px;margin-bottom:10px;padding:6px 12px}
+  table.stacked td{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;padding:7px 0!important;border:0!important;text-align:right;white-space:normal!important;overflow-wrap:anywhere}
+  table.stacked td[data-label]::before{content:attr(data-label);font-weight:700;opacity:.65;text-align:left}
+  table.stacked td select,table.stacked td input:not([type=checkbox]){max-width:100%}
+  table.stacked .stock-actions{flex-wrap:wrap;justify-content:flex-end;width:100%}
+}
