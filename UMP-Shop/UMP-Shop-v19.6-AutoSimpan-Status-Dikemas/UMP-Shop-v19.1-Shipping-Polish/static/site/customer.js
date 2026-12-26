@@ -258,15 +258,96 @@ document.addEventListener('click', event => {
    ========================= */
 
 function categories() {
-    return ['Semua', ...new Set(get('products').map(product => product.category))];
+    const names = get('products').map(product => String(product.category || '').trim()).filter(Boolean);
+    return ['Semua', ...new Set(names)];
+}
+
+function esc(value) {
+    return String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 }
 
 function setCategory(category) {
     activeCategory = category;
+    closeCatMenu();
     showView('shop', { noScroll: true });
     renderMarketplace();
     scrollToSection('productsSection');
 }
+
+function clearCategory() {
+    activeCategory = 'Semua';
+    renderMarketplace();
+}
+
+/* ---- Dropdown "Semua Kategori" (otomatis mengikuti kategori produk yang ada) ---- */
+function renderCatMenu() {
+    const box = $('#catDropdown');
+    if (!box) return;
+
+    const products = get('products');
+    const items = categories().map(name => {
+        const count = name === 'Semua'
+            ? products.length
+            : products.filter(product => String(product.category || '').trim() === name).length;
+        const active = name === activeCategory;
+        return `<button type="button" role="menuitem" class="cat-item ${active ? 'active' : ''}" data-cat="${encodeURIComponent(name)}">
+            <span>${name === 'Semua' ? 'Semua Produk' : esc(name)}</span>
+            <em>${count}</em>
+        </button>`;
+    }).join('');
+
+    box.innerHTML = `<div class="cat-dropdown-head">Kategori Produk</div><div class="cat-dropdown-list">${items}</div>`;
+}
+
+function placeCatMenu() {
+    const box = $('#catDropdown');
+    const btn = $('#allCatBtn');
+    if (!box || !btn) return;
+
+    const rect = btn.getBoundingClientRect();
+    const width = Math.min(300, window.innerWidth - 24);
+    const left = Math.max(12, Math.min(rect.left, window.innerWidth - width - 12));
+
+    box.style.width = width + 'px';
+    box.style.left = left + 'px';
+    box.style.top = (rect.bottom + 6) + 'px';
+    box.style.maxHeight = Math.max(180, window.innerHeight - rect.bottom - 24) + 'px';
+}
+
+function openCatMenu() {
+    const box = $('#catDropdown');
+    if (!box) return;
+    renderCatMenu();
+    placeCatMenu();
+    box.hidden = false;
+    $('#allCatBtn')?.setAttribute('aria-expanded', 'true');
+    $('#allCatBtn')?.classList.add('open');
+}
+
+function closeCatMenu() {
+    const box = $('#catDropdown');
+    if (!box || box.hidden) return;
+    box.hidden = true;
+    $('#allCatBtn')?.setAttribute('aria-expanded', 'false');
+    $('#allCatBtn')?.classList.remove('open');
+}
+
+function toggleCatMenu(event) {
+    if (event) event.stopPropagation();
+    const box = $('#catDropdown');
+    if (box && !box.hidden) closeCatMenu(); else { closeAccountMenu(); openCatMenu(); }
+}
+
+document.addEventListener('click', event => {
+    const item = event.target.closest('#catDropdown .cat-item');
+    if (item) {
+        setCategory(decodeURIComponent(item.dataset.cat));
+        return;
+    }
+    if (!event.target.closest('#catDropdown') && !event.target.closest('#allCatBtn')) closeCatMenu();
+});
+document.addEventListener('keydown', event => { if (event.key === 'Escape') closeCatMenu(); });
+window.addEventListener('resize', closeCatMenu);
 
 function updateWishlistCount() {
     const element = $('#wishlistCount');
@@ -299,14 +380,32 @@ function renderWishlist() {
    5. MARKETPLACE & PRODUK
    ========================= */
 
+/* ---- Ulasan & rating ---- */
+function reviewsOf(productId) {
+    return get('reviews').filter(review => String(review.productId) === String(productId));
+}
+
+function ratingInfo(productId) {
+    const list = reviewsOf(productId);
+    const avg = list.length ? list.reduce((sum, review) => sum + Number(review.rating || 0), 0) / list.length : 0;
+    return { count: list.length, avg };
+}
+
 function productCard(product, index = 0) {
     const favorite = wishlist.includes(product.id);
+    const rating = ratingInfo(product.id);
+    const ratingText = rating.count
+        ? `<span class="pm-star">★</span> ${rating.avg.toFixed(1)} <small>(${rating.count})</small>`
+        : '<span class="pm-noreview">Belum ada ulasan</span>';
 
-    return `<article class="product-market-card">
+    return `<article class="product-market-card is-clickable" tabindex="0" role="link"
+        aria-label="Lihat detail ${esc(product.name)}"
+        onclick="openProduct(${product.id})"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProduct(${product.id})}">
         <button class="wish-btn ${favorite ? 'active' : ''}"
             title="${favorite ? 'Hapus dari Favorit' : 'Tambah ke Favorit'}"
             aria-label="${favorite ? 'Hapus dari Favorit' : 'Tambah ke Favorit'}"
-            onclick="toggleWish(${product.id})">
+            onclick="event.stopPropagation();toggleWish(${product.id})">
             <span>♥</span>
             <em>${favorite ? 'Favorit' : 'Tambah Favorit'}</em>
         </button>
@@ -316,11 +415,8 @@ function productCard(product, index = 0) {
             <div class="pm-category">${product.category}</div>
             <div class="pm-name">${product.name}</div>
             <div class="pm-price">${rupiah(product.price)}</div>
-            <div class="pm-meta">⭐ 4.${8 - index % 3} • Stok ${product.stock}</div>
-            <div class="pm-buy">
-                <button class="pm-add" ${product.stock < 1 ? 'disabled' : ''} onclick="addToCart(${product.id})">＋ Keranjang</button>
-                <button class="pm-now" ${product.stock < 1 ? 'disabled' : ''} onclick="buyNow(${product.id})">Beli</button>
-            </div>
+            <div class="pm-meta"><span>${ratingText}</span><span>Stok ${product.stock}</span></div>
+            <div class="pm-more">Lihat detail <span aria-hidden="true">›</span></div>
         </div>
     </article>`;
 }
@@ -333,10 +429,12 @@ function renderMarketplace() {
         (product.name.toLowerCase().includes(query) || product.category.toLowerCase().includes(query))
     );
 
-    $('#categoryChips').innerHTML = categories().slice(0, 8).map(category =>
-        `<button class="cat-chip ${category === activeCategory ? 'active' : ''}"
-            onclick="setCategory('${category.replaceAll("'", "\\'")}')">${category}</button>`
-    ).join('');
+    const pill = $('#activeCatPill');
+    if (pill) {
+        pill.hidden = activeCategory === 'Semua';
+        pill.innerHTML = 'Kategori: <b>' + esc(activeCategory) + '</b> <span aria-hidden="true">✕</span>';
+        pill.title = 'Hapus filter kategori';
+    }
 
     $('#productCount').textContent = products.length + ' produk';
     $('#customerProducts').innerHTML = products.map(productCard).join('')
@@ -353,28 +451,34 @@ function saveCart() {
     localStorage.setItem('ump_customer_cart', JSON.stringify(customerCart));
 }
 
-function addToCart(id, open = true) {
+function addToCart(id, open = true, qty = 1) {
     const product = get('products').find(item => item.id === id);
+    qty = Math.max(1, Math.floor(Number(qty) || 1));
 
     if (!product || product.stock < 1) {
-        return alert('Stok produk habis');
+        alert('Stok produk habis');
+        return false;
     }
 
     let item = customerCart.find(cartItem => cartItem.id === id);
+    const already = item ? item.qty : 0;
+
+    if (already + qty > product.stock) {
+        alert(already >= product.stock
+            ? 'Jumlah di keranjang sudah mencapai stok tersedia'
+            : `Stok tersisa ${product.stock}, di keranjang sudah ada ${already}. Kurangi jumlahnya.`);
+        return false;
+    }
 
     if (item) {
-        if (item.qty >= product.stock) {
-            return alert('Jumlah sudah mencapai stok tersedia');
-        }
-
-        item.qty++;
+        item.qty += qty;
     } else {
         customerCart.push({
             id: product.id,
             name: product.name,
             price: product.price,
             image: product.image,
-            qty: 1
+            qty
         });
     }
 
@@ -382,11 +486,11 @@ function addToCart(id, open = true) {
     renderCart();
 
     if (open) openCart();
+    return true;
 }
 
-function buyNow(id) {
-    addToCart(id, false);
-    location = 'checkout.html';
+function buyNow(id, qty = 1) {
+    if (addToCart(id, false, qty)) location = 'checkout.html';
 }
 
 function changeCartQty(id, amount) {
@@ -552,6 +656,12 @@ function setCustomerNavActive(viewName) {
     });
 }
 
+/* Ketik di kolom cari: pastikan halaman toko tampil lebih dulu */
+function searchProducts() {
+    if (!$('#shopView').classList.contains('active')) showView('shop', { noScroll: true });
+    renderMarketplace();
+}
+
 function showPromoSection() {
     showView('shop', { noScroll: true });
     scrollToSection('promoSection');
@@ -560,6 +670,291 @@ function showPromoSection() {
 function applyPromoSearch() {
     showView('shop', { noScroll: true });
     scrollToSection('productsSection');
+}
+
+/* =========================
+   7b. DETAIL PRODUK, QTY & ULASAN
+   ========================= */
+
+let currentProductId = null;
+let pdQty = 1;
+let pdRating = 0;
+let pdReturn = { view: 'shop', scroll: 0 };
+
+/* Pesanan customer ini yang memuat produk tertentu */
+function ordersWithProduct(productId) {
+    return myOrders().filter(order =>
+        (order.items || []).some(item => String(item.id) === String(productId)));
+}
+
+/* Syarat ulasan: pernah membeli produk ini dan pesanannya berstatus "Selesai" */
+function canReview(productId) {
+    return ordersWithProduct(productId).some(order => order.status === 'Selesai');
+}
+
+function myReview(productId) {
+    return reviewsOf(productId).find(review => String(review.customerId) === String(session.id));
+}
+
+function starString(value) {
+    const full = Math.round(value);
+    return '★'.repeat(full) + '☆'.repeat(5 - full);
+}
+
+function openProduct(id) {
+    const product = get('products').find(item => item.id === id);
+    if (!product) return;
+
+    const active = document.querySelector('.customer-view.active');
+    const from = active ? active.id.replace('View', '') : 'shop';
+    if (from !== 'product') pdReturn = { view: from, scroll: window.pageYOffset };
+
+    currentProductId = id;
+    pdQty = 1;
+    const mine = myReview(id);
+    pdRating = mine ? Number(mine.rating) : 0;
+
+    closeCatMenu();
+    showView('product');
+    renderProductDetail();
+}
+
+function closeProduct() {
+    const view = pdReturn.view && pdReturn.view !== 'product' ? pdReturn.view : 'shop';
+    showView(view, { noScroll: true });
+    if (view === 'shop') window.scrollTo({ top: pdReturn.scroll || 0, behavior: 'instant' });
+    else window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function pdChangeQty(step) {
+    const product = get('products').find(item => item.id === currentProductId);
+    if (!product) return;
+    pdQty = Math.min(Math.max(1, pdQty + step), Math.max(1, product.stock));
+    const input = $('#pdQty');
+    if (input) input.value = pdQty;
+}
+
+function pdSetQty(value) {
+    const product = get('products').find(item => item.id === currentProductId);
+    if (!product) return;
+    const number = Math.floor(Number(value) || 1);
+    pdQty = Math.min(Math.max(1, number), Math.max(1, product.stock));
+    const input = $('#pdQty');
+    if (input) input.value = pdQty;
+}
+
+function pdAddToCart() {
+    if (addToCart(currentProductId, true, pdQty)) {
+        showShopToast('Ditambahkan ke keranjang');
+    }
+}
+
+function pdBuyNow() {
+    buyNow(currentProductId, pdQty);
+}
+
+function pdPickRating(value) {
+    pdRating = value;
+    document.querySelectorAll('#pdStars button').forEach(button => {
+        button.classList.toggle('on', Number(button.dataset.v) <= value);
+    });
+    const label = $('#pdStarLabel');
+    if (label) label.textContent = ['', 'Buruk', 'Kurang', 'Cukup', 'Bagus', 'Sangat bagus'][value];
+}
+
+function submitReview() {
+    const product = get('products').find(item => item.id === currentProductId);
+    if (!product) return;
+
+    if (!canReview(product.id)) {
+        return alert('Ulasan hanya bisa ditulis setelah pesanan produk ini berstatus Selesai.');
+    }
+    if (!pdRating) return alert('Pilih jumlah bintang terlebih dahulu.');
+
+    const text = ($('#pdReviewText').value || '').trim();
+    const reviews = get('reviews');
+    const index = reviews.findIndex(review =>
+        String(review.productId) === String(product.id) && String(review.customerId) === String(session.id));
+    const doneOrder = ordersWithProduct(product.id).find(order => order.status === 'Selesai');
+
+    const entry = {
+        id: index >= 0 ? reviews[index].id : Date.now(),
+        productId: product.id,
+        customerId: session.id,
+        name: session.name || session.username || 'Customer',
+        avatar: session.avatar || '',
+        rating: pdRating,
+        text,
+        orderId: doneOrder ? doneOrder.orderId : '',
+        date: new Date().toISOString()
+    };
+
+    if (index >= 0) reviews[index] = entry; else reviews.unshift(entry);
+
+    try {
+        set('reviews', reviews);
+    } catch (error) {
+        return alert('Ulasan gagal disimpan. Penyimpanan browser penuh.');
+    }
+
+    showShopToast(index >= 0 ? 'Ulasan diperbarui' : 'Terima kasih, ulasan terkirim');
+    renderProductDetail();
+    renderMarketplace();
+}
+
+function deleteMyReview() {
+    if (!confirm('Hapus ulasan kamu untuk produk ini?')) return;
+    const reviews = get('reviews').filter(review =>
+        !(String(review.productId) === String(currentProductId) && String(review.customerId) === String(session.id)));
+    set('reviews', reviews);
+    pdRating = 0;
+    showShopToast('Ulasan dihapus');
+    renderProductDetail();
+    renderMarketplace();
+}
+
+function reviewFormHtml(product) {
+    if (canReview(product.id)) {
+        const mine = myReview(product.id);
+        return `<div class="pd-review-form">
+            <h4>${mine ? 'Ubah ulasan kamu' : 'Tulis ulasan'}</h4>
+            <div class="pd-stars" id="pdStars" role="radiogroup" aria-label="Beri bintang">
+                ${[1, 2, 3, 4, 5].map(n => `<button type="button" role="radio" data-v="${n}" aria-label="${n} bintang"
+                    class="${n <= pdRating ? 'on' : ''}" onclick="pdPickRating(${n})">★</button>`).join('')}
+                <span id="pdStarLabel">${pdRating ? ['', 'Buruk', 'Kurang', 'Cukup', 'Bagus', 'Sangat bagus'][pdRating] : 'Pilih bintang'}</span>
+            </div>
+            <textarea id="pdReviewText" rows="4" maxlength="500"
+                placeholder="Ceritakan kualitas produk, kecocokan dengan motor, dan pengiriman...">${esc(mine ? mine.text : '')}</textarea>
+            <div class="pd-review-actions">
+                <button type="button" class="pd-btn primary" onclick="submitReview()">${mine ? 'Perbarui Ulasan' : 'Kirim Ulasan'}</button>
+                ${mine ? '<button type="button" class="pd-btn ghost" onclick="deleteMyReview()">Hapus Ulasan</button>' : ''}
+            </div>
+        </div>`;
+    }
+
+    const pending = ordersWithProduct(product.id).some(order => order.status !== 'Dibatalkan');
+    return `<div class="pd-review-note">
+        <b>${pending ? 'Pesanan kamu masih berjalan' : 'Ulasan khusus pembeli'}</b>
+        <span>${pending
+            ? 'Kamu bisa menulis ulasan setelah pesanan produk ini berstatus <strong>Selesai</strong>.'
+            : 'Hanya customer yang sudah membeli dan menerima produk ini yang dapat memberi penilaian.'}</span>
+    </div>`;
+}
+
+function showShopToast(text) {
+    let toast = document.getElementById('shop-toast');
+
+    if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'shop-toast';
+        toast.className = 'shop-toast';
+        toast.setAttribute('role', 'status');
+        document.body.appendChild(toast);
+    }
+
+    toast.textContent = '✓  ' + text;
+    toast.classList.add('show');
+    clearTimeout(showShopToast.timer);
+    showShopToast.timer = setTimeout(() => toast.classList.remove('show'), 2200);
+}
+
+function renderProductDetail() {
+    const box = $('#productDetail');
+    const product = get('products').find(item => item.id === currentProductId);
+
+    if (!box) return;
+
+    if (!product) {
+        box.innerHTML = '<div class="empty-light">Produk tidak ditemukan atau sudah dihapus.</div>';
+        return;
+    }
+
+    const crumb = $('#pdCrumb');
+    if (crumb) crumb.textContent = (product.category || 'Produk') + ' • ' + product.name;
+    const back = $('#pdBackBtn');
+    if (back) back.textContent = pdReturn.view === 'shop' ? '← Kembali Belanja' : '← Kembali';
+
+    const reviews = reviewsOf(product.id).sort((a, b) => new Date(b.date) - new Date(a.date));
+    const rating = ratingInfo(product.id);
+    const favorite = wishlist.includes(product.id);
+    const soldOut = product.stock < 1;
+    pdQty = Math.min(Math.max(1, pdQty), Math.max(1, product.stock));
+
+    const bars = [5, 4, 3, 2, 1].map(star => {
+        const n = reviews.filter(review => Number(review.rating) === star).length;
+        const pct = reviews.length ? Math.round(n / reviews.length * 100) : 0;
+        return `<div class="pd-bar"><span>${star} ★</span><i><u style="width:${pct}%"></u></i><em>${n}</em></div>`;
+    }).join('');
+
+    const description = String(product.description || '').trim();
+
+    box.innerHTML = `
+    <div class="pd-grid">
+        <div class="pd-media">
+            <img src="${esc(product.image)}" alt="${esc(product.name)}" onerror="this.src='assets/logo-ump.jpg'">
+        </div>
+        <div class="pd-info">
+            <span class="pd-cat">${esc(product.category || 'Sparepart')}</span>
+            <h1 class="pd-name">${esc(product.name)}</h1>
+            <div class="pd-rating-row">
+                ${rating.count
+                    ? `<span class="pd-stars-static" aria-hidden="true">${starString(rating.avg)}</span><b>${rating.avg.toFixed(1)}</b><span>(${rating.count} ulasan)</span>`
+                    : '<span class="pd-muted">Belum ada ulasan</span>'}
+                <span class="pd-dot">•</span>
+                <span class="${soldOut ? 'pd-out' : product.stock <= 5 ? 'pd-low' : 'pd-ok'}">${soldOut ? 'Stok habis' : product.stock <= 5 ? 'Stok terbatas: ' + product.stock : 'Stok tersedia: ' + product.stock}</span>
+            </div>
+            <div class="pd-price">${rupiah(product.price)}</div>
+
+            <div class="pd-qty-row">
+                <label for="pdQty">Kuantitas</label>
+                <div class="pd-qty">
+                    <button type="button" aria-label="Kurangi" ${soldOut ? 'disabled' : ''} onclick="pdChangeQty(-1)">−</button>
+                    <input id="pdQty" type="number" inputmode="numeric" min="1" max="${Math.max(1, product.stock)}" value="${pdQty}"
+                        ${soldOut ? 'disabled' : ''} onchange="pdSetQty(this.value)">
+                    <button type="button" aria-label="Tambah" ${soldOut ? 'disabled' : ''} onclick="pdChangeQty(1)">＋</button>
+                </div>
+                <small class="pd-muted">Maks. ${product.stock} pcs</small>
+            </div>
+
+            <div class="pd-actions">
+                <button type="button" class="pd-btn outline" ${soldOut ? 'disabled' : ''} onclick="pdAddToCart()">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.4a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L21 7H6"/></svg>
+                    Tambah ke Keranjang</button>
+                <button type="button" class="pd-btn primary" ${soldOut ? 'disabled' : ''} onclick="pdBuyNow()">Beli Sekarang</button>
+                <button type="button" class="pd-btn icon ${favorite ? 'fav' : ''}" aria-label="${favorite ? 'Hapus dari Favorit' : 'Tambah ke Favorit'}"
+                    title="${favorite ? 'Hapus dari Favorit' : 'Tambah ke Favorit'}" onclick="toggleWish(${product.id});renderProductDetail()">♥<span class="pd-fav-label">${favorite ? 'Tersimpan di Favorit' : 'Simpan ke Favorit'}</span></button>
+            </div>
+        </div>
+    </div>
+
+    <section class="pd-card">
+        <h3>Deskripsi Produk</h3>
+        ${description
+            ? `<p class="pd-desc">${esc(description).replace(/\n/g, '<br>')}</p>`
+            : '<p class="pd-muted">Deskripsi untuk produk ini belum ditambahkan oleh admin.</p>'}
+    </section>
+
+    <section class="pd-card">
+        <h3>Penilaian & Ulasan</h3>
+        <div class="pd-review-summary">
+            <div class="pd-score"><strong>${rating.count ? rating.avg.toFixed(1) : '–'}</strong>
+                <span class="pd-stars-static" aria-hidden="true">${starString(rating.count ? rating.avg : 0)}</span>
+                <small>${rating.count} ulasan</small></div>
+            <div class="pd-bars">${bars}</div>
+        </div>
+        ${reviewFormHtml(product)}
+        <div class="pd-review-list">
+            ${reviews.length ? reviews.map(review => `<article class="pd-review">
+                <div class="pd-review-head">
+                    <span class="pd-avatar">${esc(String(review.name || 'C').trim().charAt(0).toUpperCase() || 'C')}</span>
+                    <div><b>${esc(review.name || 'Customer')}</b>
+                        <small>${new Date(review.date).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })} • <span class="pd-verified">Pembeli terverifikasi</span></small></div>
+                    <span class="pd-stars-static" aria-label="${Number(review.rating)} bintang">${starString(Number(review.rating))}</span>
+                </div>
+                ${review.text ? `<p>${esc(review.text).replace(/\n/g, '<br>')}</p>` : ''}
+            </article>`).join('') : '<div class="empty-light">Belum ada ulasan untuk produk ini.</div>'}
+        </div>
+    </section>`;
 }
 
 /* =========================
@@ -1013,7 +1408,20 @@ Object.assign(window, {
     sendQuick,
     deleteCustomerChatMessage,
     showPromoSection,
-    applyPromoSearch
+    applyPromoSearch,
+    toggleCatMenu,
+    clearCategory,
+    searchProducts,
+    openProduct,
+    closeProduct,
+    pdChangeQty,
+    pdSetQty,
+    pdAddToCart,
+    pdBuyNow,
+    pdPickRating,
+    submitReview,
+    deleteMyReview,
+    renderProductDetail
 });
 
 window.toggleChat = toggleChat;
@@ -1032,6 +1440,17 @@ if (queryParams.get('view') === 'orders') {
 
 renderChat();
 setInterval(renderChat, 2000);
+
+/* Data produk/ulasan/pesanan berubah dari perangkat lain: segarkan tampilan yang sedang dibuka */
+window.addEventListener('ump:realtime', event => {
+    const key = event.detail && event.detail.key;
+    if (!['ump_products', 'ump_reviews', 'ump_customer_orders'].includes(key)) return;
+
+    const typing = document.activeElement && document.activeElement.id === 'pdReviewText';
+    renderMarketplace();
+    if ($('#productView').classList.contains('active') && !typing) renderProductDetail();
+    renderWishlist();
+});
 
 Object.assign(window, {
     // ... fungsi-fungsi yang sudah ada sebelumnya ...

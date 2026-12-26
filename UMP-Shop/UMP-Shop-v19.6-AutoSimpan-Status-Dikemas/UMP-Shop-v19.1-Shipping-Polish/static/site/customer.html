@@ -17,8 +17,8 @@
         <div><strong>UMP SHOP</strong><small>Sparepart & Aksesoris Motor</small></div>
       </a>
       <div class="market-search market-search-v9"><input id="customerSearch"
-          placeholder="Cari produk, kategori, atau merek..." oninput="renderMarketplace()"><button type="button" aria-label="Cari produk"
-          onclick="renderMarketplace()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg></button></div>
+          placeholder="Cari produk, kategori, atau merek..." oninput="searchProducts()"><button type="button" aria-label="Cari produk"
+          onclick="searchProducts()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg></button></div>
 
       <div class="customer-nav-actions v11-actions">
         <div class="v11-account-wrap">
@@ -66,14 +66,16 @@
   </header>
   <nav class="market-menu-v9">
     <div class="market-menu-inner">
-      <button class="all-cat-btn"
-        onclick="goSection('categorySection')">☰ &nbsp; Semua
-        Kategori</button>
+      <button class="all-cat-btn" id="allCatBtn" type="button" aria-haspopup="true" aria-expanded="false"
+        onclick="toggleCatMenu(event)">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <span>Semua Kategori</span>
+        <svg class="cat-caret" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
       <a class="menu-link" href="wholesale.html">Belanja Grosir</a>
       <button class="menu-link"
         onclick="goSection('productsSection')"> Produk</button>
       <button class="menu-link" data-view="promo" onclick="showPromoSection()"> Promo</button>
-      <button class="menu-link" data-view="orders" onclick="showView('orders')"> Pesanan Saya</button>
       <span class="market-tagline">Sparepart Motor Berkualitas untuk Performa Terbaik</span>
     </div>
   </nav>
@@ -113,13 +115,6 @@
             onclick="goHero(1)"></button><button onclick="goHero(2)"></button></div>
       </section>
 
-      <section id="categorySection" class="category-market-v9">
-        <div class="category-title-v9">
-          <h2>Kategori Pilihan</h2><span>Pilih kebutuhan motormu</span>
-        </div>
-        <div class="category-grid-v9" id="categoryChips"></div>
-      </section>
-
       <section class="market-benefits benefits-v9">
         <div class="benefit"><span>🛡️</span>
           <div><b>Produk Terpercaya</b><small>Katalog pilihan UMP</small></div>
@@ -156,10 +151,23 @@
           <div>
             <h2>Produk Pilihan</h2><small>Rekomendasi sparepart untuk motormu</small>
           </div>
-          <div><small id="productCount"></small></div>
+          <div class="v9-head-right"><button type="button" id="activeCatPill" class="active-cat-pill" hidden
+              onclick="clearCategory()"></button><small id="productCount"></small></div>
         </div>
         <div id="customerProducts" class="market-products"></div>
       </section>
+    </section>
+
+    <section id="productView" class="customer-view">
+      <div class="account-page pd-page">
+        <div class="account-head">
+          <div>
+            <h2>Detail Produk</h2>
+            <p id="pdCrumb">Informasi lengkap, ulasan, dan pembelian.</p>
+          </div><button class="back-shop" id="pdBackBtn" onclick="closeProduct()">← Kembali Belanja</button>
+        </div>
+        <div id="productDetail"></div>
+      </div>
     </section>
 
     <section id="ordersView" class="customer-view">
@@ -263,6 +271,7 @@
   </div>
 </section>
   </main>
+  <div id="catDropdown" class="cat-dropdown" role="menu" aria-label="Pilih kategori produk" hidden></div>
   <div id="marketOverlay" class="market-overlay" onclick="closeCart()"></div>
   <aside id="cartDrawer" class="cart-drawer">
     <div class="drawer-head">

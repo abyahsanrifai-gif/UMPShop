@@ -422,9 +422,26 @@
         Bisa menggunakan URL atau upload foto langsung.
     </small>
 </div>
+                <div class="field" style="grid-column:1/-1">
+                    <label>Deskripsi Produk</label>
+                    <textarea name="description" rows="4" maxlength="1500" placeholder="Spesifikasi, kecocokan motor, bahan, catatan pemakaian... (opsional, tampil di halaman detail produk customer)"></textarea>
+                </div>
             </div>
             <div class="modal-actions"><button type="button" class="btn btn-light"
                     onclick="closeModal('prodModal')">Batal</button><button class="btn btn-small">Simpan</button></div>
+        </form>
+    </div>
+    <div class="modal" id="descModal">
+        <form class="modal-box" id="descForm">
+            <h3>Deskripsi Produk</h3>
+            <p class="product-sub" id="descProductName" style="margin:-6px 0 12px"></p>
+            <input type="hidden" name="id">
+            <div class="field">
+                <label>Deskripsi (tampil di halaman detail produk customer)</label>
+                <textarea name="description" rows="8" maxlength="1500" placeholder="Spesifikasi, kecocokan motor, bahan, catatan pemakaian..."></textarea>
+            </div>
+            <div class="modal-actions"><button type="button" class="btn btn-light"
+                    onclick="closeModal('descModal')">Batal</button><button class="btn btn-small">Simpan Deskripsi</button></div>
         </form>
     </div>
     <div class="modal" id="empModal">

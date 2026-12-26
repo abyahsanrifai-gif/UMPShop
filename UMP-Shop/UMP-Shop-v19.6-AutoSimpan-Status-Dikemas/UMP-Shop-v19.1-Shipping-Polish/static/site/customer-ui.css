@@ -417,3 +417,267 @@ aside.checkout-card > small { line-height: 1.5; }
   .market-top .market-nav.page-bar .market-logo small { display: none; }
   .market-top .market-nav.page-bar .market-logo { min-width: 0; }
 }
+
+/* =========================================================
+   Putaran 3 — dropdown kategori, kartu produk, halaman detail
+   ========================================================= */
+
+/* ---------- Tombol & dropdown "Semua Kategori" ---------- */
+.all-cat-btn .cat-caret { transition: transform .18s; opacity: .85; }
+.all-cat-btn.open .cat-caret { transform: rotate(180deg); }
+.all-cat-btn.open { background: #12385f; }
+
+.cat-dropdown {
+  position: fixed;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  min-width: 220px;
+  overflow: hidden;
+  border: 1px solid #dfe6ee;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 18px 44px #02112688;
+}
+.cat-dropdown[hidden] { display: none; }
+.cat-dropdown-head {
+  padding: 12px 16px 10px;
+  border-bottom: 1px solid #edf1f5;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.cat-dropdown-list { overflow-y: auto; padding: 6px; }
+.cat-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #1e293b;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background .12s, color .12s;
+}
+.cat-item span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cat-item em {
+  flex: 0 0 auto;
+  min-width: 26px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #eef2f7;
+  color: #64748b;
+  font-size: 12px;
+  font-style: normal;
+  text-align: center;
+}
+.cat-item:hover, .cat-item:focus-visible { background: #f1f6fb; color: #0b66c3; outline: none; }
+.cat-item.active { background: #fff0f2; color: #d70f2b; }
+.cat-item.active em { background: #ffd9de; color: #d70f2b; }
+
+/* ---------- Penanda kategori aktif di kepala daftar produk ---------- */
+.v9-head-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+.active-cat-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid #ff5568; border-radius: 999px;
+  background: #e71936; color: #fff;
+  font: inherit; font-size: 13px; cursor: pointer;
+}
+.active-cat-pill[hidden] { display: none; }
+.active-cat-pill:hover { background: #c91430; }
+
+/* ---------- Kartu produk: seluruh kartu bisa diklik ---------- */
+.product-market-card.is-clickable { cursor: pointer; display: flex; flex-direction: column; }
+.product-market-card.is-clickable:focus-visible { outline: 3px solid #1689ff; outline-offset: 2px; }
+.product-market-card .pm-body { flex: 1; display: flex; flex-direction: column; }
+.product-market-card .pm-meta {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin: 8px 0 10px; font-size: 12px; color: #64748b !important;
+}
+.product-market-card .pm-meta small { color: #94a3b8; font-size: 11px; }
+.product-market-card .pm-star { color: #f5a300; }
+.product-market-card .pm-noreview { color: #94a3b8; }
+.product-market-card .pm-more {
+  margin-top: auto; padding-top: 10px; border-top: 1px dashed #e5eaf0;
+  color: #d70f2b; font-size: 13px; font-weight: 700;
+}
+.product-market-card.is-clickable:hover .pm-more span { display: inline-block; transform: translateX(3px); }
+.product-market-card .pm-more span { transition: transform .15s; }
+
+/* ---------- Halaman detail produk ---------- */
+.pd-page { min-height: 0; }
+.pd-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+.pd-media {
+  position: relative;
+  display: grid; place-items: center;
+  aspect-ratio: 1 / 1;
+  border: 1px solid #e3e8ef; border-radius: 16px;
+  background: #fff; padding: 18px;
+}
+.pd-media img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.pd-info { min-width: 0; color: #111827; }
+.pd-cat {
+  display: inline-block; padding: 5px 11px;
+  border-radius: 999px; background: #eef3f9; color: #475569;
+  font-size: 12px; font-weight: 700;
+}
+.pd-name { margin: 12px 0 10px; font-size: clamp(22px, 2.6vw, 30px); line-height: 1.25; color: #0f172a; overflow-wrap: anywhere; }
+.pd-rating-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 14px; color: #334155; }
+.pd-stars-static { color: #f5a300; letter-spacing: 1px; white-space: nowrap; }
+.pd-muted { color: #7a8795; font-size: 13px; }
+.pd-dot { color: #cbd5e1; }
+.pd-ok { color: #138a4b; font-weight: 700; }
+.pd-low { color: #c26a00; font-weight: 700; }
+.pd-out { color: #d70f2b; font-weight: 700; }
+.pd-price { margin: 16px 0 20px; padding: 14px 18px; border-radius: 12px; background: #fff4f5; color: #e71936; font-size: clamp(26px, 3.2vw, 34px); font-weight: 900; }
+
+.pd-qty-row { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 20px; }
+.pd-qty-row label { min-width: 84px; font-weight: 700; font-size: 14px; color: #334155; }
+.pd-qty { display: inline-flex; align-items: stretch; border: 1px solid #cfd8e3; border-radius: 10px; overflow: hidden; background: #fff; }
+.pd-qty button {
+  width: 42px; border: 0; background: #f4f7fb; color: #0f172a;
+  font-size: 18px; cursor: pointer; transition: background .12s;
+}
+.pd-qty button:hover:not(:disabled) { background: #e6edf6; }
+.pd-qty input {
+  width: 64px; height: 42px; border: 0 !important; border-inline: 1px solid #cfd8e3 !important; border-radius: 0 !important;
+  background: #fff !important; color: #0f172a !important; text-align: center; font: inherit; font-weight: 700;
+  -moz-appearance: textfield; appearance: textfield;
+}
+.pd-qty input::-webkit-outer-spin-button, .pd-qty input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+.pd-actions { display: flex; align-items: stretch; flex-wrap: wrap; gap: 12px; }
+.pd-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 22px;
+  border: 1.5px solid transparent; border-radius: 11px;
+  font: inherit; font-size: 15px; font-weight: 800; cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s, transform .12s;
+}
+.pd-btn:active:not(:disabled) { transform: translateY(1px); }
+.pd-btn:disabled { opacity: .5; cursor: not-allowed; }
+.pd-btn.primary { background: #e71936; color: #fff; box-shadow: 0 8px 20px #e7193630; }
+.pd-btn.primary:hover:not(:disabled) { background: #c91430; }
+.pd-btn.outline { border-color: #e71936; background: #fff; color: #e71936; }
+.pd-btn.outline:hover:not(:disabled) { background: #fff0f2; }
+.pd-btn.ghost { border-color: #cfd8e3; background: #fff; color: #475569; min-height: 42px; font-size: 14px; }
+.pd-btn.ghost:hover { background: #f4f7fb; }
+.pd-btn.icon { width: 48px; padding: 0; border-color: #cfd8e3; background: #fff; color: #a4adb7; font-size: 20px; }
+.pd-btn.icon.fav { color: #e71936; border-color: #ffc8ce; background: #fff0f2; }
+
+.pd-card { margin-top: 28px; padding-top: 24px; border-top: 1px solid #e8edf3; color: #111827; }
+.pd-card h3 { margin: 0 0 14px; font-size: 18px; color: #0f172a; }
+.pd-desc { margin: 0; line-height: 1.75; color: #334155; font-size: 15px; overflow-wrap: anywhere; }
+
+.pd-review-summary { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 28px; align-items: center; margin-bottom: 20px; }
+.pd-score { text-align: center; }
+.pd-score strong { display: block; font-size: 44px; line-height: 1; color: #0f172a; }
+.pd-score small { display: block; margin-top: 4px; color: #7a8795; }
+.pd-bars { display: grid; gap: 6px; }
+.pd-bar { display: grid; grid-template-columns: 34px minmax(0, 1fr) 28px; align-items: center; gap: 10px; font-size: 12px; color: #64748b; }
+.pd-bar i { display: block; height: 8px; border-radius: 99px; background: #edf1f5; overflow: hidden; }
+.pd-bar u { display: block; height: 100%; background: #f5a300; border-radius: 99px; text-decoration: none; }
+.pd-bar em { font-style: normal; text-align: right; }
+
+.pd-review-note {
+  display: grid; gap: 4px; margin-bottom: 18px; padding: 14px 16px;
+  border: 1px dashed #cfd8e3; border-radius: 12px; background: #f8fafc; color: #475569; font-size: 14px;
+}
+.pd-review-note b { color: #0f172a; }
+.pd-review-form { margin-bottom: 22px; padding: 18px; border: 1px solid #e3e8ef; border-radius: 14px; background: #f8fafc; }
+.pd-review-form h4 { margin: 0 0 10px; font-size: 15px; color: #0f172a; }
+.pd-stars { display: flex; align-items: center; gap: 4px; margin-bottom: 12px; }
+.pd-stars button { border: 0; background: transparent; padding: 0 2px; font-size: 30px; line-height: 1; color: #cbd5e1; cursor: pointer; transition: transform .1s, color .1s; }
+.pd-stars button.on { color: #f5a300; }
+.pd-stars button:hover { transform: scale(1.12); }
+.pd-stars span { margin-left: 8px; font-size: 13px; color: #64748b; }
+.pd-review-form textarea {
+  width: 100%; min-height: 96px; padding: 12px 14px; resize: vertical;
+  border: 1px solid #cfd8e3; border-radius: 10px; background: #fff; color: #0f172a;
+  font: inherit; line-height: 1.55;
+}
+.pd-review-form textarea:focus { outline: 0; border-color: #1689ff; box-shadow: 0 0 0 3px #1689ff22; }
+.pd-review-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.pd-review-actions .pd-btn { min-height: 42px; font-size: 14px; }
+
+.pd-review-list { display: grid; gap: 4px; }
+.pd-review { padding: 16px 0; border-bottom: 1px solid #eef1f5; }
+.pd-review:last-child { border-bottom: 0; }
+.pd-review-head { display: flex; align-items: center; gap: 12px; }
+.pd-review-head > div { flex: 1; min-width: 0; }
+.pd-review-head b { display: block; color: #0f172a; }
+.pd-review-head small { color: #7a8795; font-size: 12px; }
+.pd-verified { color: #138a4b; font-weight: 700; }
+.pd-avatar {
+  flex: 0 0 auto; display: grid; place-items: center; width: 38px; height: 38px;
+  border-radius: 50%; background: #1d4f91; color: #fff; font-weight: 800;
+}
+.pd-review p { margin: 10px 0 0 50px; color: #334155; line-height: 1.65; overflow-wrap: anywhere; }
+
+@media (max-width: 900px) {
+  .pd-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .pd-media { max-width: 420px; margin-inline: auto; width: 100%; }
+}
+@media (max-width: 560px) {
+  .pd-review-summary { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .pd-actions .pd-btn.outline, .pd-actions .pd-btn.primary { flex: 1 1 100%; }
+  .pd-actions .pd-btn.icon { flex: 1 1 100%; width: auto; min-height: 44px; }
+  .pd-review p { margin-left: 0; }
+  .pd-review-head { flex-wrap: wrap; }
+  .pd-qty-row label { min-width: 0; width: 100%; }
+  .cat-dropdown { border-radius: 12px; }
+}
+
+/* Notifikasi singkat di tengah bawah (tidak menimpa tombol Chat Admin) */
+.shop-toast {
+  position: fixed; left: 50%; bottom: 28px; z-index: 120;
+  max-width: calc(100vw - 32px);
+  padding: 12px 20px; border-radius: 999px;
+  background: #0f172a; color: #fff; font-size: 14px; font-weight: 700;
+  box-shadow: 0 12px 30px #0006;
+  opacity: 0; pointer-events: none;
+  transform: translate(-50%, 14px);
+  transition: opacity .2s, transform .2s;
+}
+.shop-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.pd-fav-label { display: none; }
+@media (max-width: 560px) {
+  .pd-btn.icon .pd-fav-label { display: inline; margin-left: 8px; font-size: 14px; font-weight: 700; color: #475569; }
+  .pd-btn.icon.fav .pd-fav-label { color: #d70f2b; }
+  .pd-stars button { font-size: 26px; }
+}
+
+/* ---------- Header ponsel: logo tidak lagi tertutup tombol Akun ---------- */
+@media (max-width: 650px) {
+  .market-logo-v9 { gap: 8px; }
+  .market-logo-v9 img { width: 52px; height: 46px; flex: 0 0 auto; }
+  .market-logo-v9 > div { min-width: 0; }
+  .market-logo-v9 strong { font-size: 16px; white-space: nowrap; }
+  .market-logo-v9 small { display: none; }
+  .v11-actions { gap: 2px; }
+}
+@media (max-width: 380px) {
+  .market-logo-v9 img { width: 42px; height: 38px; }
+  .market-logo-v9 strong { font-size: 14px; }
+}
+@media (max-width: 340px) {
+  .market-logo-v9 img { width: 36px; height: 34px; }
+  .market-logo-v9 strong { font-size: 12.5px; }
+  .v11-actions .v11-nav-btn { min-width: 0; padding-inline: 5px; }
+}

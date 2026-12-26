@@ -1,5 +1,5 @@
 (()=>{
-const KEYS=new Set(['ump_products','ump_transactions','ump_customer_orders','ump_attendance','attendance','ump_employees','ump_wholesale_catalog','ump_customers','ump_chats']);
+const KEYS=new Set(['ump_products','ump_transactions','ump_customer_orders','ump_attendance','attendance','ump_employees','ump_wholesale_catalog','ump_customers','ump_chats','ump_reviews']);
 const nativeSet=localStorage.setItem.bind(localStorage); let applying=false, ready=false;
 async function push(k,v){if(!ready||applying||!KEYS.has(k))return;try{await fetch('/api/state/'+encodeURIComponent(k),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({value:JSON.parse(v)})})}catch(e){}}
 localStorage.setItem=function(k,v){nativeSet(k,v);push(k,v);};

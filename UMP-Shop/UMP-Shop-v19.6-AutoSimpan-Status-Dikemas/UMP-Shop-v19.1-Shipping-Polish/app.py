@@ -84,7 +84,7 @@ def get_state():
 
 @app.post('/api/state/<key>')
 def put_state(key):
-    allowed={'ump_products','ump_transactions','ump_customer_orders','ump_attendance','attendance','ump_employees','ump_wholesale_catalog','ump_customers','ump_chats'}
+    allowed={'ump_products','ump_transactions','ump_customer_orders','ump_attendance','attendance','ump_employees','ump_wholesale_catalog','ump_customers','ump_chats','ump_reviews'}
     if key not in allowed: return jsonify(ok=False,message='Key tidak diizinkan'),400
     payload=request.get_json(silent=True) or {}
     value=payload.get('value',[])

@@ -73,6 +73,31 @@ if (productImageFile) {
     });
 }
 
+function openDescModal(id){
+    const p = get('products').find(x => x.id === id);
+    if (!p) return;
+    const f = $('#descForm');
+    f.elements.id.value = p.id;
+    f.elements.description.value = p.description || '';
+    $('#descProductName').textContent = p.name;
+    openModal('descModal');
+}
+window.openDescModal = openDescModal;
+
+$('#descForm').onsubmit = e => {
+    e.preventDefault();
+    const f = e.target;
+    const id = Number(f.elements.id.value);
+    const products = get('products');
+    const p = products.find(x => x.id === id);
+    if (!p) return;
+    p.description = f.elements.description.value.trim();
+    set('products', products);
+    closeModal('descModal');
+    render();
+    umpToast('Deskripsi produk disimpan.', 'success');
+};
+
 $('#prodForm').onsubmit = async e => {
     e.preventDefault();
     const form = e.target;
@@ -91,7 +116,8 @@ $('#prodForm').onsubmit = async e => {
             category: String(formData.get('category') || '').trim(),
             price: Number(formData.get('price') || 0),
             stock: Number(formData.get('stock') || 0),
-            image: image || DEFAULT_PRODUCT_IMAGE
+            image: image || DEFAULT_PRODUCT_IMAGE,
+            description: String(formData.get('description') || '').trim()
         });
 
         try {
@@ -141,7 +167,7 @@ function confirmPayment(id){let a=JSON.parse(localStorage.getItem('ump_customer_
 function renderPaymentsAdmin(){const box=$('#paymentAdminTable');if(!box)return;const a=JSON.parse(localStorage.getItem('ump_customer_orders')||'[]'),received=a.filter(o=>o.paymentStatus==='Diterima'),pending=a.filter(o=>(o.paymentStatus||'Menunggu Verifikasi')!=='Diterima'&&o.status!=='Dibatalkan');$('#paymentBalance').textContent=rupiah(received.reduce((n,o)=>n+Number(o.total||0),0));$('#pendingPayment').textContent=pending.length;box.innerHTML=table(['Order','Customer','Metode','Nominal','Status Dana','Aksi'],a.map(o=>`<tr><td><b>${o.orderId}</b><div class="product-sub">${new Date(o.date).toLocaleString('id-ID')}</div></td><td>${o.name}<div class="product-sub">${o.phone||''}</div></td><td><b>${o.payment||'-'}</b></td><td><b>${rupiah(o.total)}</b></td><td><span class="badge ${o.paymentStatus==='Diterima'?'green':'orange'}">${o.paymentStatus||'Menunggu Verifikasi'}</span></td><td>${o.paymentStatus==='Diterima'?'<span class="product-sub">✓ Masuk '+(o.paidAt?new Date(o.paidAt).toLocaleString('id-ID'):'')+'</span>':`<button class="btn btn-small" onclick="confirmPayment('${o.orderId}')">Konfirmasi Masuk</button>`}</td></tr>`))}
 function table(headers,rows){return rows.length?`<table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`:'<div class="empty">Belum ada data.</div>'}
 function render(){const p=get('products'),e=get('employees'),t=get('transactions'),a=get('attendance'),today=new Date().toDateString(),tt=t.filter(x=>new Date(x.date).toDateString()===today),aa=a.filter(x=>new Date(x.date).toDateString()===today);$('#salesMetric').textContent=rupiah(tt.filter(x=>x.type==='Penjualan').reduce((s,x)=>s+x.total,0));$('#trxMetric').textContent=t.length;$('#attMetric').textContent=`${aa.filter(x=>x.status!=='Tidak Hadir').length} / ${e.length}`;$('#stockMetric').textContent=p.filter(x=>x.stock<=5).length;$('#sumProduct').textContent=p.length;$('#sumEmployee').textContent=e.length;$('#sumTrx').textContent=t.length;$('#sumAtt').textContent=a.length;
-$('#prodTable').innerHTML=table(['Foto','Produk','Kategori','Harga','Stok','Status',''],p.map(x=>`<tr><td><img class="product-thumb" src="${x.image||'https://www.honda-parts.eu/files/images/500x500xfafafa/45120mej901-brakedisks-productcategory.png'}" alt="${x.name}" onerror="this.style.display='none'"></td><td><b>${x.name}</b><div class="product-sub">Sparepart UMP</div></td><td>${x.category}</td><td>${rupiah(x.price)}</td><td><b>${x.stock}</b></td><td><span class="badge ${x.stock<=5?'red':'green'}">${x.stock<=5?'Menipis':'Aman'}</span></td><td><div class="stock-actions"><button class="btn btn-small stock-add-btn" onclick="openStockModal(${x.id})">+ Tambah Stok</button><span class="danger" onclick="del('products',${x.id})">Hapus</span></div></td></tr>`));
+$('#prodTable').innerHTML=table(['Foto','Produk','Kategori','Harga','Stok','Status',''],p.map(x=>`<tr><td><img class="product-thumb" src="${x.image||'https://www.honda-parts.eu/files/images/500x500xfafafa/45120mej901-brakedisks-productcategory.png'}" alt="${x.name}" onerror="this.style.display='none'"></td><td><b>${x.name}</b><div class="product-sub">${x.description?'✓ Deskripsi terisi':'Belum ada deskripsi'}</div></td><td>${x.category}</td><td>${rupiah(x.price)}</td><td><b>${x.stock}</b></td><td><span class="badge ${x.stock<=5?'red':'green'}">${x.stock<=5?'Menipis':'Aman'}</span></td><td><div class="stock-actions"><button class="btn btn-small stock-add-btn" onclick="openStockModal(${x.id})">+ Tambah Stok</button><button class="btn btn-small btn-light" onclick="openDescModal(${x.id})">✎ Deskripsi</button><span class="danger" onclick="del('products',${x.id})">Hapus</span></div></td></tr>`));
 $('#empTable').innerHTML=table(['Nama','Jabatan','No. HP',''],e.map(x=>`<tr><td><b>${x.name}</b></td><td>${x.role}</td><td>${x.phone}</td><td class="danger" onclick="del('employees',${x.id})">Hapus</td></tr>`));
 $('#attTable').innerHTML=table(['Karyawan','Status','Tanggal','Jam',''],a.map(x=>{let d=new Date(x.date),c=x.status==='Hadir'?'green':x.status==='Terlambat'?'orange':'red';return `<tr><td><b>${x.employee}</b></td><td><span class="badge ${c}">${x.status}</span></td><td>${d.toLocaleDateString('id-ID')}</td><td>${d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}</td><td class="danger" onclick="del('attendance',${x.id})">Hapus</td></tr>`}));
 $('#trxTable').innerHTML=table(['Jenis','Produk','Qty','Total','Tanggal',''],t.map(x=>`<tr><td><span class="badge ${x.type==='Penjualan'?'green':'orange'}">${x.type}</span></td><td><b>${x.product}</b></td><td>${x.qty}</td><td>${rupiah(x.total)}</td><td>${new Date(x.date).toLocaleString('id-ID')}</td><td class="danger" onclick="del('transactions',${x.id})">Hapus</td></tr>`));$('#recent').innerHTML=table(['Jenis','Produk','Total','Waktu'],t.slice(0,5).map(x=>`<tr><td>${x.type}</td><td>${x.product}</td><td>${rupiah(x.total)}</td><td>${new Date(x.date).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}</td></tr>`));

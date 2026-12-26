@@ -569,3 +569,18 @@ td.danger:hover { color: #ffb3b8; text-decoration: underline; }
 
 /* Layout tidak bergeser saat scrollbar muncul/hilang */
 html { overflow-y: scroll; scrollbar-gutter: stable; }
+
+/* Textarea di form admin (deskripsi produk) */
+.modal-box .field textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #284563;
+  border-radius: 10px;
+  background: #091a2d;
+  color: #fff;
+  font: inherit;
+  line-height: 1.55;
+  resize: vertical;
+  outline: none;
+}
+.modal-box .field textarea:focus { border-color: var(--blue, #1677ff); box-shadow: 0 0 0 3px #1677ff20; }
